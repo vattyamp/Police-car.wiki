@@ -7,3 +7,7 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 ## System diagram
 ![](https://github.com/vattyamp/4180_project/blob/main/schematic_4180.drawio.png)
 
+## Parts
+1. MOSFET Dual H-bridge Breakout TB6612FNG (https://www.pololu.com/product/713)
+1. Adafruit Bluefruit LE UART Friend - Bluetooth Low Energy (BLE) (https://learn.adafruit.com/introducing-the-adafruit-bluefruit-le-uart-friend)
+
