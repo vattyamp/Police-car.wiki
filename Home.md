@@ -14,6 +14,11 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 * Class D Audio Amp Breakout - TPA2005D1 (https://www.sparkfun.com/products/11044)
 * Speaker (https://www.sparkfun.com/products/9151)
 * RGB Led (https://www.sparkfun.com/products/105)
+
+| Syntax      | Description |
+| ----------- | ----------- |
+| Header      | Title       |
+| Paragraph   | Text        |
 * Sparkfun's Magician Robot Base Kit (http://www.sparkfun.com/products/10825)
 * 4 AA battery pack 
 
