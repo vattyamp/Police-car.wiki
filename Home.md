@@ -21,13 +21,13 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 ## Wiring
 
 
-| Mbed   | Amp|
-| ----------- | ----------- |
-| Gnd         |pwr - (gnd), in -        |
-| Vout (3.3V) or 5V       | pwr +        |
-|p26 (PWM)    |      	in +|
-|-    |      	out +|
-|-    |      	out -|
-|p18   |      	S|
+| Mbed   | Amp| Speaker|
+| ----------- | ----------- | ----------- |
+| Gnd         |pwr - (gnd), in -        | |
+| Vout (3.3V) or 5V       | pwr +        | |
+|p26 (PWM)    |      	in +||
+|-    |      	out +| +|
+|-    |      	out -| -|
+|p18   |      	S||
 
 
