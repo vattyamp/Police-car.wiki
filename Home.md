@@ -8,6 +8,12 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 ![](https://github.com/vattyamp/4180_project/blob/main/schematic_4180.drawio.png)
 
 ## Parts
-1. MOSFET Dual H-bridge Breakout TB6612FNG (https://www.pololu.com/product/713)
-1. Adafruit Bluefruit LE UART Friend - Bluetooth Low Energy (BLE) (https://learn.adafruit.com/introducing-the-adafruit-bluefruit-le-uart-friend)
+* MOSFET Dual H-bridge Breakout TB6612FNG (https://www.pololu.com/product/713)
+* Adafruit Bluefruit LE UART Friend - Bluetooth Low Energy (BLE) (https://learn.adafruit.com/introducing-the-adafruit-bluefruit-le-uart-friend)
+* MBED - LPC1768 (https://www.sparkfun.com/products/9564)
+* Class D Audio Amp Breakout - TPA2005D1 (https://www.sparkfun.com/products/11044)
+* Speaker (https://www.sparkfun.com/products/9151)
+* RGB Led (https://www.sparkfun.com/products/105)
+* Sparkfun's Magician Robot Base Kit (http://www.sparkfun.com/products/10825)
+* 4 AA battery pack 
 
