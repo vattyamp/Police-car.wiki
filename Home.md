@@ -47,7 +47,7 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 
 ### Bluetooth module
 
-|mbed	|Adafruit BLE
+|mbed	|Adafruit BLE|
 | ----------- | ----------- |
 |gnd	|gnd|
 |VU(5v)	|Vin (3.3-16V)|
@@ -56,5 +56,20 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 |p27 (Serial RX)|	TXO|
 |p28 (Serial TX)|	RXI|
 
+### RGB LED
 
+|mbed	|Adafruit BLE|
+| ----------- | ----------- |
+|p19 |Red pin|
+|nc	|Green pin|
+|p20	|Blue pin|
+
+### Ultra sonic
+
+|mbed LPC1768|	HC-SR04|
+| ----------- | ----------- |
+|Vu (5V)	|Vcc|
+|Gnd	|Gnd|
+|p15	|trig|
+|p16	|echo|
 
