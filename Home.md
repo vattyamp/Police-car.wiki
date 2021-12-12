@@ -20,6 +20,7 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 
 ## Wiring
 
+### Speaker
 
 | Mbed   | Amp| Speaker|
 | ----------- | ----------- | ----------- |
@@ -29,5 +30,31 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 |-    |      	out +| +|
 |-    |      	out -| -|
 |p18   |      	S||
+
+### Dual h bridge
+
+| Mbed   | H-Bridge|
+| ----------- | ----------- |
+| p25         |PWM Left   | 
+| p5         |fwd  Left  | 
+| p6         |rev Left | 
+| p24         |PWM Right | 
+| p7         |fwd  Right | 
+| p8         |rev Right | 
+| Gnd         |Gnd   | 
+| 5v         |Vcc | 
+| 5v        |/STBY  | 
+
+### Bluetooth module
+
+|mbed	|Adafruit BLE
+| ----------- | ----------- |
+|gnd	|gnd|
+|VU(5v)	|Vin (3.3-16V)|
+|nc	|RTS|
+|Gnd	|CTS|
+|p27 (Serial RX)|	TXO|
+|p28 (Serial TX)|	RXI|
+
 
 
