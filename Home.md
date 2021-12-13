@@ -73,3 +73,9 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 |p15	|trig|
 |p16	|echo|
 
+## Robot
+
+![](https://github.com/vattyamp/4180_project/blob/main/car1.jpg)
+
+![](https://github.com/vattyamp/4180_project/blob/main/car2.jpg)
+
