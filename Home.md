@@ -81,7 +81,7 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 
 ## Pi Code
 
-```pyhton
+```python
 from picamera import PiCamera
 from time import sleep
 import threading
