@@ -1,4 +1,4 @@
-# Police car
+# Project Description
 **Team members:** Alex Chanthapaeng, Will Zeiher and Pavan Vattyam
 
 ## Project Idea
@@ -6,6 +6,13 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 
 ## System diagram
 ![](https://github.com/vattyamp/4180_project/blob/main/schematic_4180.drawio2.png)
+
+## Future work
+* Have the Pi and Mbed communicate with each other.
+* Have the video stream from the Pi instead of using VNC.
+* Work on having sonar work more effectively/replace sonar.
+
+# Project setup
 
 ## Parts
 
