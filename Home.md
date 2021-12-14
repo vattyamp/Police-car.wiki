@@ -82,6 +82,302 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 
 ![](https://github.com/vattyamp/4180_project/blob/main/car2.jpg)
 
+## Mbed code Main.cpp
+
+```cpp
+#include "mbed.h"
+#include "rtos.h"
+#include "ultrasonic.h"
+#include "Motor.h"
+AnalogOut speaker(p18);
+Ticker sampletick;
+DigitalOut myled(LED1);
+RawSerial blue(p28,p27);
+Motor leftMotor(p25,p5,p6);
+Motor rightMotor(p24,p7,p8);
+//Plays Audio Clip using Array in Flash
+//8-bit audio samples used
+//setup const array in flash with audio values 
+//from free wav file conversion tool at
+//http://ccgi.cjseymour.plus.com/wavtocode/wavtocode.htm
+//see https://os.mbed.com/users/4180_1/notebook/using-flash-to-play-audio-clips/
+#include "testSiren.h"
+
+#define sample_freq 48000.0
+//get and set the frequency from wav conversion tool GUI
+
+
+class RGBLed
+{
+public:
+    RGBLed(PinName redpin, PinName greenpin, PinName bluepin);
+    void write(int red,int green, int blue);
+private:
+    DigitalOut _redpin;
+    DigitalOut _greenpin;
+    DigitalOut _bluepin;
+};
+ 
+RGBLed::RGBLed (PinName redpin, PinName greenpin, PinName bluepin)
+    : _redpin(redpin), _greenpin(greenpin), _bluepin(bluepin)
+{
+    //50Hz PWM clock default a bit too low, go to 2000Hz (less flicker)
+    //_redpin.period(0.0005);
+}
+ 
+void RGBLed::write(int red,int green, int blue)
+{
+    _redpin = red;
+    _greenpin = green;
+    _bluepin = blue;
+}
+//class could be moved to include file
+RGBLed myRGBled(p19,p17,p20); //RGB PWM pins
+int sonarInterrupt;
+
+void sonar(int distance){
+     printf("Distance %.6f ft\r\n", (distance * 0.00328084)); 
+     if((distance * 0.00328084) < 0.4){
+         sonarInterrupt = 1;
+         leftMotor.speed(0.0);
+         rightMotor.speed(0.0);
+         wait(3.0);
+     }
+     else {
+         sonarInterrupt = 0;  
+     } 
+
+}
+
+
+ultrasonic mu(p15, p16, .1, 1, &sonar);
+
+int forwardVar;
+int backwardVar;
+int leftVar;
+int rightVar;
+int i=0;
+
+
+union short_or_char {
+    short s;
+    char  c[2];
+};
+
+union short_or_char sample;
+
+
+//interrupt routine to play next audio sample from array in flash
+void audio_sample ()
+{
+    sample.c[1] = sound_data[i];
+    speaker.write_u16(sample.s);
+    i++;
+    if (i>= NUM_ELEMENTS) {
+        i = 0;
+        sampletick.detach();
+        myled = 0;
+    }
+}
+
+
+
+void move(){
+    if(forwardVar == 1){  //right turn
+        leftMotor.speed(0.5);
+        rightMotor.speed(0.5);
+    }
+    else if(backwardVar == 1){  //left turn
+        leftMotor.speed(-0.5);
+        rightMotor.speed(-0.5);
+    } 
+    else if(leftVar == 1){  //backwards
+        leftMotor.speed(-0.4);
+        rightMotor.speed(0.4);
+    }
+    else if(rightVar == 1){ //forward
+        leftMotor.speed(0.5);
+        rightMotor.speed(-0.5);
+    }  
+    else {
+        leftMotor.speed(0.0);
+        rightMotor.speed(0.0);
+    }      
+}
+
+void runRGB(){
+        
+        myRGBled.write(1.0,0.0,0.0); //red
+        wait(0.1);
+        myRGBled.write(0.0,0.0,0.0); //red
+        wait(0.1);
+        myRGBled.write(0.0,0.0,1.0); //blue
+        wait(0.1);
+        myRGBled.write(0.0,0.0,0.0); //red
+        wait(0.1);
+        
+    
+}
+
+
+
+void lightDriver() {
+    while(true) {
+        runRGB(); Thread::wait(100);   
+    }   
+}
+
+void sonarDriver() {
+    while(true) {
+        mu.checkDistance(); Thread::wait(50); 
+    }   
+}
+
+
+void moveDriver(){
+    while(true){
+        move(); Thread::wait(100);   
+    }
+}
+
+
+void soundDriver() {
+    while(true) {
+        sampletick.attach(&audio_sample, 1.0 / sample_freq); Thread::wait(10);
+    }
+}
+
+int main()
+{
+    sample.c[0] = 0; //setup fast byte to short conversion using union
+    Thread t1;
+    Thread t2;
+    Thread t3;
+    Thread t4;
+    
+    char bnum=0;
+    char bhit=0;
+    forwardVar = 0;
+    backwardVar = 0;
+    leftVar = 0;
+    rightVar = 0; 
+    
+    mu.startUpdates();
+    
+    t1.start(callback(soundDriver));
+    t2.start(callback(sonarDriver));
+    t3.start(callback(lightDriver));
+    t4.start(callback(moveDriver));
+   
+    while(1) {
+        if (blue.getc()=='!') {
+            if (blue.getc()=='B') { //button data packet
+                bnum = blue.getc(); //button number
+                bhit = blue.getc(); //1=hit, 0=release
+                if (blue.getc()==char(~('!' + 'B' + bnum + bhit))) { //checksum OK?
+                    //myled = bnum - '0'; //current button number will appear on LEDs
+                    switch (bnum) {
+                        case '1': //number button 1
+                            if (bhit=='1') {
+                                //add hit code here
+                                
+                                //binVal+=1;
+                                
+                            } else {
+                                //add release code here
+                            }
+                            break;
+                        case '2': //number button 2
+                            if (bhit=='1') {
+                                //add hit code here
+                                
+                                //radius += 10;
+                              
+                            } else {
+                                //add release code here
+                            }
+                            break;
+                        case '3': //number button 3
+                            if (bhit=='1') {
+                                //add hit code here
+                                
+                                //radius -= 10;
+                                
+                            } else {
+                                //add release code here
+                            }
+                            break;
+                        case '4': //number button 4
+                            if (bhit=='1') {
+                                //add hit code here
+                                
+                                //sdVal += 1;
+                            } else {
+                                //add release code here
+                            }
+                            break;
+                        case '5': //button 5 up arrow
+                            if (bhit=='1') {
+                                //add hit code here
+                                
+                                if(sonarInterrupt == 0){
+                                    rightVar = 1;
+                                }
+                                else if(sonarInterrupt == 1){
+                                    rightVar = 0;
+                                    leftMotor.speed(0.0);
+                                    rightMotor.speed(0.0);  
+                                }
+                                else {
+                                    rightVar = 0;
+                                }
+                                
+                            
+                                
+                            } else {
+                                //add release code here
+                                rightVar = 0;
+                            }
+                            break;
+                        case '6': //button 6 down arrow
+                            if (bhit=='1') {
+                                //add hit code here
+                                
+                                leftVar = 1;
+                                
+                            } else {
+                                //add release code here
+                                leftVar = 0;
+                            }
+                            break;
+                        case '7': //button 7 left arrow
+                            if (bhit=='1') {
+                                //add hit code here
+                                backwardVar = 1;
+                            } else {
+                                //add release code here
+                                backwardVar = 0;
+                            }
+                            break;
+                        case '8': //button 8 right arrow
+                            if (bhit=='1') {
+                                //add hit code here
+                                forwardVar = 1;
+                            } else {
+                                //add release code here
+                                forwardVar = 0;
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
 ## Pi Code
 
 ```python
