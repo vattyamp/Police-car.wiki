@@ -66,12 +66,12 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 
 ### Ultra sonic
 
-|mbed LPC1768|	HC-SR04|
-| ----------- | ----------- |
-|Vu (5V)	|Vcc|
-|Gnd	|Gnd|
-|p15	|trig|
-|p16	|echo|
+|mbed LPC1768|	HC-SR04| Pi|
+| ----------- | ----------- |----------- |
+|Vu (5V)	|Vcc|5v|
+|Gnd	|Gnd|Gnd|
+|p15	|trig|GPIO 18|
+|p16	|echo|GPIO 24 (with 3.3v voltage divider)|
 
 ## Robot
 
