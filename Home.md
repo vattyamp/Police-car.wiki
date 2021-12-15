@@ -23,7 +23,8 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 * Speaker (https://www.sparkfun.com/products/9151)
 * RGB Led (https://www.sparkfun.com/products/105)
 * Sparkfun's Magician Robot Base Kit (http://www.sparkfun.com/products/10825)
-* 4 AA battery pack 
+* 2x 4xAA battery pack
+* 2x HC-SR04 Ultrasonic Sensors (https://www.sparkfun.com/products/15569)  
 
 ## Pi setup
 Install RPi.GPIO
