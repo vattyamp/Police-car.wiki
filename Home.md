@@ -395,11 +395,7 @@ import serial
 import smtplib, ssl
 import RPi.GPIO as GPIO
 import time
-import board
-import adafruit_lsm9ds1
 
-#i2c = board.I2C()
-#sensor = adafruit_lsm9ds1.LSM9DS1_I2C(i2c)
 #GPIO Mode (BOARD / BCM)
 GPIO.setmode(GPIO.BCM)
  
@@ -442,7 +438,7 @@ def dist():
         smtp_server = "smtp.gmail.com"
         sender_email = "alex4180test@gmail.com"  # Enter your address
         receiver_email = "alex4180test@gmail.com"  # Enter receiver address
-        password = "abcD1234!"
+        password = "   " # Enter your email password
         message = """\
         Subject: Hi there
 
