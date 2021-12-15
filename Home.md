@@ -104,6 +104,8 @@ https://www.instructables.com/Send-Email-Using-Python/
 
 ![](https://github.com/vattyamp/4180_project/blob/main/car2.jpg)
 
+![](https://github.com/vattyamp/4180_project/blob/main/email.PNG)
+
 ## Demo Video
 
 [Demo video](https://drive.google.com/file/d/1axcvMjsnW2yTiJUpnYIOm39aiaxQP2cg/view?usp=sharing)
