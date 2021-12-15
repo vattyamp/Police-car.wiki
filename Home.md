@@ -2,7 +2,7 @@
 **Team members:** Alex Chanthapaeng, Will Zeiher and Pavan Vattyam
 
 ## Project Idea
-Our idea was to build a Bluetooth-controlled police car robot that drives around and plays sound. This robot uses the 4180 robot kit and runs off the mbed. The robot is controlled with the adafruit BLE app which sends Bluetooth commands to the mbed. The car also has a backup camera which is run using the raspberry pi 3. The live feed can be displayed using VNC player.
+Our idea was to build a Bluetooth-controlled police car robot that drives around, plays a siren, has flashing blue and red LEDs, stops when too close to an object, and alerts user if too close to an object via email. This robot uses the 4180 robot kit and runs off the mbed. The robot is controlled with the adafruit BLE app which sends Bluetooth commands to the mbed. The car also has a backup camera which is run using the raspberry pi 3. The live feed can be displayed using VNC player.
 
 ## System diagram
 ![](https://github.com/vattyamp/4180_project/blob/main/schematic_4180.drawio2.png)
