@@ -106,7 +106,7 @@ https://www.instructables.com/Send-Email-Using-Python/
 
 ## Demo Video
 
-![](https://drive.google.com/file/d/1axcvMjsnW2yTiJUpnYIOm39aiaxQP2cg/view?usp=sharing)
+[Demo video](https://drive.google.com/file/d/1axcvMjsnW2yTiJUpnYIOm39aiaxQP2cg/view?usp=sharing)
 
 ## Mbed code Main.cpp
 
