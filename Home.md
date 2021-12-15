@@ -398,7 +398,6 @@ int main()
 from picamera import PiCamera
 from time import sleep
 import threading
-import serial
 import smtplib, ssl
 import RPi.GPIO as GPIO
 import time
