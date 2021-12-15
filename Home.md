@@ -16,15 +16,17 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 
 ## Parts
 
+* MBED - LPC1768 (https://www.sparkfun.com/products/9564)
+* Raspberry Pi 3 Model B+ (https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/)
 * MOSFET Dual H-bridge Breakout TB6612FNG (https://www.pololu.com/product/713)
 * Adafruit Bluefruit LE UART Friend - Bluetooth Low Energy (BLE) (https://learn.adafruit.com/introducing-the-adafruit-bluefruit-le-uart-friend)
-* MBED - LPC1768 (https://www.sparkfun.com/products/9564)
 * Class D Audio Amp Breakout - TPA2005D1 (https://www.sparkfun.com/products/11044)
 * Speaker (https://www.sparkfun.com/products/9151)
 * RGB Led (https://www.sparkfun.com/products/105)
 * Sparkfun's Magician Robot Base Kit (http://www.sparkfun.com/products/10825)
 * 2x 4xAA battery pack
-* 2x HC-SR04 Ultrasonic Sensors (https://www.sparkfun.com/products/15569)  
+* 2x HC-SR04 Ultrasonic Sensors (https://www.sparkfun.com/products/15569) 
+* Portable power bank (powers the pi) 
 
 ## Pi setup
 Install RPi.GPIO
