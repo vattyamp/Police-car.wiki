@@ -443,9 +443,9 @@ def dist():
     if distance < 12:
         port = 465  # For SSL
         smtp_server = "smtp.gmail.com"
-        sender_email = "alex4180test@gmail.com"  # Enter your address
-        receiver_email = "alex4180test@gmail.com"  # Enter receiver address
-        password = "   " # Enter your email password
+        sender_email = "**********"  # Enter your email address
+        receiver_email = "**********"  # Enter receiver email address
+        password = "**********" # Enter your email password
         message = """\
         Subject: Hi there
 
