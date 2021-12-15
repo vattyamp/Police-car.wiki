@@ -27,6 +27,7 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 * 2x 4xAA battery pack
 * 2x HC-SR04 Ultrasonic Sensors (https://www.sparkfun.com/products/15569) 
 * Portable power bank (powers the pi) 
+* Pi camera (https://www.raspberrypi.com/products/camera-module-v2/)
 
 ## Pi setup
 
@@ -102,6 +103,10 @@ https://www.instructables.com/Send-Email-Using-Python/
 ![](https://github.com/vattyamp/4180_project/blob/main/car1.jpg)
 
 ![](https://github.com/vattyamp/4180_project/blob/main/car2.jpg)
+
+## Demo Video
+
+![](https://drive.google.com/file/d/1axcvMjsnW2yTiJUpnYIOm39aiaxQP2cg/view?usp=sharing)
 
 ## Mbed code Main.cpp
 
