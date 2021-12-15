@@ -394,7 +394,7 @@ int main()
 }
 ```
 
-## Pi Code
+## Raspberry Pi Python Code
 
 ```python
 from picamera import PiCamera
