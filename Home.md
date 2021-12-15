@@ -26,7 +26,13 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 * 4 AA battery pack 
 
 ## Pi setup
+Install RPi.GPIO
 
+https://www.raspberrypi-spy.co.uk/2012/05/install-rpi-gpio-python-library/
+
+Install stmplib
+
+https://www.instructables.com/Send-Email-Using-Python/ 
 
 ## Wiring
 
@@ -81,7 +87,7 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 |Vu (5V)	|Vcc|5v|
 |Gnd	|Gnd|Gnd|
 |p15	|trig|GPIO 18|
-|p16	|echo|GPIO 24 (with 3.3v voltage divider)|
+|p16	|echo|GPIO 24 (with 3.3v voltage divider as shown: https://tutorials-raspberrypi.com/raspberry-pi-ultrasonic-sensor-hc-sr04/)|
 
 ## Robot
 
