@@ -29,6 +29,11 @@ Our idea was to build a Bluetooth-controlled police car robot that drives around
 * Portable power bank (powers the pi) 
 
 ## Pi setup
+
+Install the Pi Camera Module
+
+https://projects.raspberrypi.org/en/projects/getting-started-with-picamera
+
 Install RPi.GPIO
 
 https://www.raspberrypi-spy.co.uk/2012/05/install-rpi-gpio-python-library/
